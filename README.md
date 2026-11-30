@@ -7,6 +7,7 @@ Script Python 3.12 (`uv`) kiểm tra danh sách GitHub `releases.atom`, gửi th
 ```bash
 uv sync
 cp .env.example .env
+cp feeds.example.txt feeds.txt
 ```
 
 ## Cấu hình `.env`
