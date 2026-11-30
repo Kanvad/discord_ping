@@ -1,0 +1,10 @@
+# Danh sách các GitHub releases.atom cần kiểm tra (mỗi dòng 1 link).
+# Dòng bắt đầu bằng # là ghi chú và sẽ bị bỏ qua.
+# Hỗ trợ các dạng:
+#   https://github.com/owner/repo/releases.atom
+#   https://github.com/owner/repo/releases
+#   https://github.com/owner/repo
+#   owner/repo
+
+https://github.com/astral-sh/uv/releases.atom
+https://github.com/python/cpython/releases.atom
