@@ -1,0 +1,13 @@
+[project]
+name = "discord-ping"
+version = "0.1.0"
+description = "One-shot terminal Discord bot that checks GitHub releases.atom feeds and notifies new releases."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[project.scripts]
+check-releases = "discord_ping.cli:main"
+
+[tool.uv]
+package = false
