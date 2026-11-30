@@ -6,8 +6,5 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = []
 
-[project.scripts]
-check-releases = "discord_ping.cli:main"
-
 [tool.uv]
 package = false
