@@ -13,7 +13,6 @@ from urllib.parse import urlparse
 
 ATOM_NS = "http://www.w3.org/2005/Atom"
 DEFAULT_USER_AGENT = "DiscordBot (https://github.com/discord-ping, 1.0)"
-_GITHUB_REPO_RE = re.compile(r"^/([^/]+)/([^/]+?)(?:/releases(?:\.atom)?)?/?$")
 _SHORTHAND_REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 
 
@@ -86,6 +85,18 @@ def html_to_text(raw_html: str, max_length: int = 500) -> str:
     return text
 
 
+def _extract_github_owner_repo(path: str) -> tuple[str, str] | None:
+    """Extract (owner, repo) from a GitHub URL path with at least two segments."""
+    parts = [part for part in path.split("/") if part]
+    if len(parts) < 2:
+        return None
+    owner = parts[0]
+    repo = parts[1].removesuffix(".git")
+    if not owner or not repo:
+        return None
+    return owner, repo
+
+
 def normalize_feed_url(raw: str) -> str:
     """Normalize a GitHub repo/release URL or shorthand into a releases.atom URL."""
     cleaned = raw.strip()
@@ -93,15 +104,21 @@ def normalize_feed_url(raw: str) -> str:
         raise ValueError("Feed URL trống.")
 
     if _SHORTHAND_REPO_RE.match(cleaned):
-        return f"https://github.com/{cleaned}/releases.atom"
+        owner, repo = cleaned.split("/", 1)
+        return f"https://github.com/{owner}/{repo.removesuffix('.git')}/releases.atom"
+
+    if cleaned.startswith(("github.com/", "www.github.com/")):
+        cleaned = f"https://{cleaned}"
 
     parsed = urlparse(cleaned)
     if parsed.scheme in {"http", "https"} and parsed.netloc:
         if parsed.netloc.lower() in {"github.com", "www.github.com"}:
-            match = _GITHUB_REPO_RE.match(parsed.path)
-            if match:
-                owner, repo = match.groups()
-                repo = repo.removesuffix(".git")
+            trimmed_path = parsed.path.rstrip("/")
+            if trimmed_path.endswith(".atom"):
+                return f"https://github.com{trimmed_path}"
+            owner_repo = _extract_github_owner_repo(parsed.path)
+            if owner_repo is not None:
+                owner, repo = owner_repo
                 return f"https://github.com/{owner}/{repo}/releases.atom"
         return cleaned
 
@@ -112,9 +129,9 @@ def extract_repo_name(feed_url: str, fallback_title: str = "") -> str:
     """Extract 'owner/repo' from a GitHub feed URL, falling back to title or URL."""
     parsed = urlparse(feed_url)
     if parsed.netloc.lower() in {"github.com", "www.github.com"}:
-        match = _GITHUB_REPO_RE.match(parsed.path)
-        if match:
-            owner, repo = match.groups()
+        owner_repo = _extract_github_owner_repo(parsed.path)
+        if owner_repo is not None:
+            owner, repo = owner_repo
             return f"{owner}/{repo}"
     if fallback_title.strip():
         return fallback_title.strip()

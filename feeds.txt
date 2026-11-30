@@ -1,10 +1,10 @@
-# Danh sách các GitHub releases.atom cần kiểm tra (mỗi dòng 1 link).
+# Danh sách các repo GitHub cần kiểm tra (mỗi dòng 1 link).
+# Chương trình sẽ tự động thêm /releases.atom khi chạy.
 # Dòng bắt đầu bằng # là ghi chú và sẽ bị bỏ qua.
 # Hỗ trợ các dạng:
-#   https://github.com/owner/repo/releases.atom
-#   https://github.com/owner/repo/releases
 #   https://github.com/owner/repo
+#   https://github.com/owner/repo/releases
 #   owner/repo
 
-https://github.com/astral-sh/uv/releases.atom
-https://github.com/python/cpython/releases.atom
+https://github.com/astral-sh/uv
+https://github.com/python/cpython

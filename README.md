@@ -29,10 +29,10 @@ DISCORD_CHANNEL_ID=123456789012345678
 
 ## Thêm danh sách `feeds.txt`
 
-Mỗi dòng 1 repo hoặc link `releases.atom`:
+Mỗi dòng 1 link repo GitHub bình thường (chương trình sẽ tự thêm `/releases.atom` khi chạy):
 
 ```text
-https://github.com/astral-sh/uv/releases.atom
+https://github.com/astral-sh/uv
 owner/repo
 ```
 

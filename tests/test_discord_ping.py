@@ -172,12 +172,36 @@ class FeedTests(unittest.TestCase):
             "https://github.com/python/cpython/releases.atom",
         )
         self.assertEqual(
+            normalize_feed_url("https://github.com/python/cpython/"),
+            "https://github.com/python/cpython/releases.atom",
+        )
+        self.assertEqual(
             normalize_feed_url("https://github.com/python/cpython/releases"),
             "https://github.com/python/cpython/releases.atom",
         )
         self.assertEqual(
+            normalize_feed_url("https://github.com/owner/repo/releases/latest"),
+            "https://github.com/owner/repo/releases.atom",
+        )
+        self.assertEqual(
+            normalize_feed_url("https://github.com/owner/repo/releases/tag/v1.0.0"),
+            "https://github.com/owner/repo/releases.atom",
+        )
+        self.assertEqual(
+            normalize_feed_url("https://github.com/owner/repo?tab=readme-ov-file"),
+            "https://github.com/owner/repo/releases.atom",
+        )
+        self.assertEqual(
+            normalize_feed_url("github.com/owner/repo"),
+            "https://github.com/owner/repo/releases.atom",
+        )
+        self.assertEqual(
             normalize_feed_url("https://github.com/owner/repo.git"),
             "https://github.com/owner/repo/releases.atom",
+        )
+        self.assertEqual(
+            normalize_feed_url("https://github.com/owner/repo/tags.atom"),
+            "https://github.com/owner/repo/tags.atom",
         )
 
         with tempfile.TemporaryDirectory() as tmp:
